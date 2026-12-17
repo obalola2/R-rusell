@@ -1,0 +1,439 @@
+import type { Metadata, Viewport } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import Analytics from "@/components/Analytics";
+import VideoPlayer from "@/components/VideoPlayer";
+import ApplicationForm from "@/components/cream/ApplicationForm";
+import ApplyCta from "@/components/cream/ApplyCta";
+import CreamTheme from "@/components/cream/CreamTheme";
+import CreamWordmark from "@/components/cream/CreamWordmark";
+import LaunchIllustration from "@/components/cream/LaunchIllustration";
+import { Arrow, FaqList, MentorBlock, StudentCards, TeamGrid, answeredFaq, completeStudentCards, filled, shownTeamMembers } from "@/components/cream/HomeBlocks";
+import RoomCarousel from "@/components/cream/RoomCarousel";
+import SiteFooter from "@/components/cream/SiteFooter";
+import StickyBar from "@/components/cream/StickyBar";
+import { APPLY_ID, STEP1_ID } from "@/components/cream/ids";
+import { APPLICATION_PROVIDER, BRAND, type HomeCtaSource } from "@/config/tracking";
+import { HOME } from "@/data/home";
+import { currentOffer } from "@/lib/offer-state";
+
+// /: the Channel Launch apply page (components/cream/ holds the theme). ALL
+// copy comes from data/home.ts; the line under each Apply button and the
+// closer come from data/offer.ts through currentOffer(), evaluated on the
+// server (the evergreen copy while no offer runs).
+//
+// Top to bottom: logo · social proof row · headline · stat tiles · Step 1 bar
+// + video + CTA · Step 2 bar + application card (what the call covers | the
+// application form, INLINE) · 01 the problem · 02 who builds it · 03 how it
+// works (dark band) · 04 what's included · 05 clients · 06 the founder · the
+// team · 07 is this for you · FAQ · closer (dark band) · footer, plus a sticky
+// bar below 1024px. There, the section CTAs are hidden (showOn="desktop"):
+// Step 1, the sticky bar and the closer carry the page.
+//
+// The founder block, team grid, client cards and FAQ list are shared with
+// /confirmed (components/cream/HomeBlocks.tsx).
+//
+// PENDING COPY: anything null in data/home.ts is not rendered (a block
+// without its required copy, a list item without its text, a section with
+// nothing left). See the header of that file.
+//
+// Every Apply button only scrolls to the Step 2 form (#apply) and fires
+// cta_click with its cta_source. Tracking spine: docs/TRACKING.md.
+export const metadata: Metadata = {
+  title: `${BRAND} | ${HOME.meta.title}`,
+  description: HOME.meta.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `${BRAND} | ${HOME.meta.title}`,
+    description: HOME.meta.description,
+    url: "/",
+    siteName: BRAND,
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  width: "device-width",
+  initialScale: 1,
+};
+
+/**
+ * A CTA with the offer line under it, centered. Used by Step 1 and every
+ * section CTA. `showOn="desktop"` hides the whole block (button and line)
+ * below 1024px, where the sticky bar is the one call to action between
+ * Step 1 and the closer (cream.css).
+ */
+function CtaBlock({
+  source,
+  label,
+  line,
+  showOn = "all",
+}: {
+  source: HomeCtaSource;
+  label: string;
+  line: string;
+  showOn?: "all" | "desktop";
+}) {
+  return (
+    <div className="d-cta" data-show-on={showOn}>
+      <ApplyCta source={source}>
+        {label}
+        <Arrow />
+      </ApplyCta>
+      <p data-offer-line="" className="d-cta-line">
+        {line}
+      </p>
+    </div>
+  );
+}
+
+/** Prints `cadence` at the {cadence} token, or drops the token and the space before it. */
+function withCadence(body: string, cadence: string | null): string {
+  return cadence ? body.replace("{cadence}", cadence) : body.replace(/\s*\{cadence\}/, "");
+}
+
+export default async function HomePage() {
+  const offer = await currentOffer();
+  const { social, hero, stats, step1, step2, problem, room, harvest, included, students, mentor, team, selective, faq, closer } = HOME;
+
+  const problemCards = problem.cards.filter((c) => c.body !== null);
+  const roomItems = filled(room.items);
+  const harvestCards = harvest.cards.every((c) => c.body !== null) ? harvest.cards : [];
+  const includedItems = filled(included.items);
+  const studentCards = completeStudentCards();
+  const teamMembers = shownTeamMembers();
+  const hasMentor = mentor.name !== null;
+  const fitCards = [
+    { ...selective.yes, items: filled(selective.yes.items), tone: "yes" },
+    { ...selective.no, items: filled(selective.no.items), tone: "no" },
+  ].filter((c) => c.items.length > 0);
+  const faqItems = answeredFaq();
+
+  // Section numbers follow the sections actually on the page, so a hidden
+  // (pending) section never leaves a gap: 01, 02, 03... in order.
+  const numbered = {
+    problem: true,
+    room: true,
+    harvest: true,
+    included: includedItems.length > 0,
+    students: studentCards.length > 0,
+    mentor: hasMentor,
+    selective: fitCards.length > 0,
+  };
+  const order = Object.keys(numbered) as (keyof typeof numbered)[];
+  const num = (key: keyof typeof numbered) =>
+    String(order.filter((k) => numbered[k]).indexOf(key) + 1).padStart(2, "0");
+
+  return (
+    <CreamTheme>
+      <Analytics content="vsl" />
+
+      <main className="d-home">
+        <div className="d-hero">
+          <header className="d-topbar">
+            <CreamWordmark />
+          </header>
+          <div className="d-wrap d-wrap--hero">
+            {/* Social proof row. Hidden while its count is pending. */}
+            {social.count ? (
+            <div data-section="social" className="d-social">
+              <div className="d-avatars" aria-hidden="true">
+                {social.avatars.length > 0
+                  ? social.avatars.map((a) => (
+                      <Image key={a.src} src={a.src} alt="" width={96} height={96} sizes="26px" />
+                    ))
+                  : Array.from({ length: social.placeholderAvatars }, (_, i) => <span key={i} />)}
+              </div>
+              <div>
+                <p className="d-social-count">{social.count}</p>
+                {social.sub ? <p className="d-social-sub">{social.sub}</p> : null}
+              </div>
+            </div>
+            ) : null}
+
+            {/* Hero */}
+            <h1 className="d-h1">
+              {`${hero.lead} `}
+              <em>{hero.em}</em>
+            </h1>
+            {hero.sub ? <p className="d-hero-sub">{hero.sub}</p> : null}
+
+            {/* Stat tiles. Hidden while there are none. */}
+            {stats.length > 0 ? (
+              <dl data-section="stats" className="d-stats">
+                {stats.map((s) => (
+                  <div key={s.label}>
+                    <dd className="d-stat-value">{s.value}</dd>
+                    <dt className="d-stat-label">{s.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+
+            {/* Step 1: the video */}
+            <section id={STEP1_ID} data-section="step-1" className="d-step" aria-labelledby="step-1-title">
+              <div className="d-stepbar">
+                <span className="d-steppill">{step1.pill}</span>
+                <h2 id="step-1-title" className="d-steptitle">
+                  {step1.title}
+                </h2>
+              </div>
+              <div className="d-video">
+                <VideoPlayer video="vsl" />
+              </div>
+              <CtaBlock source="step1" label={HOME.cta} line={offer.line} />
+            </section>
+
+            {/* Step 2: the application, inline */}
+            <section id={APPLY_ID} data-section="step-2" className="d-step d-step--apply" aria-labelledby="step-2-title">
+              <div className="d-stepbar">
+                <span className="d-steppill">{step2.pill}</span>
+                <h2 id="step-2-title" className="d-steptitle">
+                  {step2.title}
+                </h2>
+              </div>
+              <p data-note="" className="d-step-note">
+                {step2.note}
+              </p>
+              <div className="d-apply">
+                <ol className="d-apply-progress">
+                  {step2.progress.map((label, i) => (
+                    <li key={label} aria-current={i === 0 ? "step" : undefined}>
+                      {label}
+                    </li>
+                  ))}
+                </ol>
+                <div className="d-apply-body">
+                  <div className="d-apply-info">
+                    <h3>{step2.heading}</h3>
+                    <p>{step2.intro}</p>
+                    <ul>
+                      {step2.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="d-apply-formcol">
+                    <ApplicationForm provider={APPLICATION_PROVIDER} unsetNotice={step2.unsetNotice} />
+                    <p data-consent="" className="d-consent">
+                      {`${step2.consentLead} `}
+                      <Link href="/legal/terms">Terms of Service</Link>
+                      {" and "}
+                      <Link href="/legal/privacy">Privacy Policy</Link>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        {/* 01 · The problem */}
+        <section data-section="problem" className="d-section">
+          <div className="d-wrap">
+            <p className="d-label">{`${num("problem")} · ${problem.label}`}</p>
+            <h2 className="d-h2">{problem.heading}</h2>
+            {problem.body ? <p className="d-lede">{problem.body}</p> : null}
+            {problemCards.length > 0 ? (
+              <ul className="d-cards d-cards--2">
+                {problemCards.map((c) => (
+                  <li key={c.title} className="d-card">
+                    <h3>{c.title}</h3>
+                    <p>{c.body}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <p data-pull="" className="d-pull">
+              {problem.pull}
+            </p>
+          </div>
+        </section>
+
+        {/* 02 · The room */}
+        <section data-section="room" className="d-section d-section--band">
+          <div className="d-wrap">
+            {/* One column below 1024px, in source order. From 1024px the
+                carousel is the left column and the copy the right one. */}
+            <div className={room.media.length > 0 ? "d-room" : "d-room d-room--solo"}>
+              <div className="d-room-head">
+                <p className="d-label">{`${num("room")} · ${room.label}`}</p>
+                <h2 className="d-h2">
+                  {`${room.heading} `}
+                  <em>{room.headingEm}</em>
+                </h2>
+                {room.body ? <p className="d-lede">{withCadence(room.body, room.cadence)}</p> : null}
+              </div>
+              {room.media.length > 0 ? (
+                <div className="d-room-media">
+                  <RoomCarousel media={room.media} swipeLabel={room.swipeLabel} />
+                </div>
+              ) : null}
+              <div className="d-room-copy">
+                {roomItems.length > 0 ? (
+                  <ul className="d-dashlist d-dashlist--single">
+                    {roomItems.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {room.close ? (
+                  <p className="d-close">
+                    <strong>{room.close}</strong>
+                  </p>
+                ) : null}
+              </div>
+            </div>
+            <CtaBlock source="room" label={HOME.cta} line={offer.line} showOn="desktop" />
+          </div>
+        </section>
+
+        {/* 03 · How it works (dark band) */}
+        <section data-section="harvest" className="d-band d-band--method">
+          <div className="d-wrap">
+            {/* The illustration sits beside the heading from 1024px, above the cards below that. */}
+            <div className="d-harvest-head">
+              <div>
+                <p className="d-label">{`${num("harvest")} · ${harvest.label}`}</p>
+                <h2 className="d-h2">
+                  {`${harvest.heading} `}
+                  <em>{harvest.headingEm}</em>
+                </h2>
+                {harvest.body ? <p className="d-band-body">{harvest.body}</p> : null}
+              </div>
+              <LaunchIllustration seasons={harvest.seasons} />
+            </div>
+            {harvestCards.length > 0 ? (
+              <ol className="d-cards d-cards--3">
+                {harvestCards.map((c) => (
+                  <li key={c.number} className="d-card">
+                    <span className="d-card-number">{c.number}</span>
+                    <h3>{c.title}</h3>
+                    <p>{c.body}</p>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+          </div>
+        </section>
+
+        {/* 04 · What's included */}
+        {includedItems.length > 0 ? (
+          <section data-section="included" className="d-section d-section--flush">
+            <div className="d-wrap">
+              <p className="d-label">{`${num("included")} · ${included.label}`}</p>
+              <h2 className="d-h2">{included.heading}</h2>
+              {included.body ? <p className="d-lede">{included.body}</p> : null}
+              <ul className="d-dashlist">
+                {includedItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <CtaBlock source="included" label={HOME.cta} line={offer.line} showOn="desktop" />
+            </div>
+          </section>
+        ) : null}
+
+        {/* 05 · Students. Hidden until at least one card is complete. */}
+        {studentCards.length > 0 ? (
+          <section data-section="students" className="d-section d-section--band">
+            <div className="d-wrap">
+              <p className="d-label">{`${num("students")} · ${students.label}`}</p>
+              <h2 className="d-h2">
+                {`${students.heading} `}
+                <em>{students.headingEm}</em>
+              </h2>
+              <StudentCards cards={studentCards} />
+            </div>
+          </section>
+        ) : null}
+
+        {/* 06 · The founder. Hidden until the founder's name is set. */}
+        {hasMentor ? (
+          <section data-section="mentor" className="d-section">
+            <div className="d-wrap">
+              <p className="d-label">{`${num("mentor")} · ${mentor.label}`}</p>
+              <MentorBlock />
+            </div>
+          </section>
+        ) : null}
+
+        {/* The team. Hidden until a member has a name and a photo. */}
+        {teamMembers.length > 0 ? (
+          <section data-section="team" className="d-section d-section--band">
+            <div className="d-wrap">
+              <p className="d-label">{team.label}</p>
+              <h2 className="d-h2">{team.heading}</h2>
+              {team.body ? <p className="d-lede">{team.body}</p> : null}
+              <TeamGrid members={teamMembers} />
+            </div>
+          </section>
+        ) : null}
+
+        {/* 07 · Is this for you? Hidden until a card has a bullet. */}
+        {fitCards.length > 0 ? (
+          <section data-section="selective" className="d-section">
+            <div className="d-wrap">
+              <p className="d-label">{`${num("selective")} · ${selective.label}`}</p>
+              <h2 className="d-h2">
+                {`${selective.heading} `}
+                <em>{selective.headingEm}</em>
+              </h2>
+              <div className="d-cards d-cards--2">
+                {fitCards.map((c) => (
+                  <div key={c.title} className="d-card d-fit" data-tone={c.tone}>
+                    <h3>{c.title}</h3>
+                    <ul>
+                      {c.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <CtaBlock source="selective" label={HOME.cta} line={offer.line} showOn="desktop" />
+            </div>
+          </section>
+        ) : null}
+
+        {/* FAQ. Hidden until an item has an answer. */}
+        {faqItems.length > 0 ? (
+          <section data-section="faq" className="d-section d-section--band">
+            <div className="d-wrap">
+              <h2 className="d-h2">{faq.heading}</h2>
+              <FaqList items={faqItems} />
+              <CtaBlock source="faq" label={HOME.cta} line={offer.faqLine} showOn="desktop" />
+            </div>
+          </section>
+        ) : null}
+
+        {/* Closer (dark band). Copy from data/offer.ts. */}
+        <section data-section="closer" data-offer={offer.active ? "active" : "evergreen"} className="d-band">
+          <div className="d-wrap">
+            <p className="d-label">{offer.closer.label}</p>
+            <h2 className="d-h2">
+              {`${offer.closer.heading} `}
+              <em>{offer.closer.headingEm}</em>
+            </h2>
+            <p className="d-band-body">{offer.closer.body}</p>
+            <ApplyCta source="closer">
+              {offer.closer.button}
+              <Arrow />
+            </ApplyCta>
+            <p className="d-band-fine">{closer.fine}</p>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+
+      <StickyBar>
+        <p data-sticky-line="" className="d-sticky-line">
+          {offer.line}
+        </p>
+        <ApplyCta source="sticky">{HOME.cta}</ApplyCta>
+      </StickyBar>
+    </CreamTheme>
+  );
+}

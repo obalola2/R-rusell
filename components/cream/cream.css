@@ -1,0 +1,2003 @@
+/* ── the site theme: /, /confirmed, /thank-you and the legal pages ─────────
+   Channel Launch black and gold (the "cream" names are the template's). Everything is scoped under .demo (components/cream/
+   CreamTheme.tsx) and uses the --d-* tokens below; none of the dark tokens
+   from app/globals.css are read here. Mobile first. */
+
+html:has(.demo) {
+  color-scheme: dark;
+  background: #000000;
+  /* Every Apply button is an in-page link to #apply. */
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.demo) {
+    scroll-behavior: auto;
+  }
+}
+body:has(.demo) {
+  background: #000000;
+}
+
+.demo {
+  --d-bg: #000000;
+  --d-panel: #0c0c0c;
+  --d-line: #262626;
+  --d-ink: #ffffff;
+  --d-muted: #a3a3a3;
+  /* The accent. The token keeps its template name: it is Channel Launch gold. */
+  --d-green: #f2b33d;
+  --d-green-dark: #070707;
+  --d-gold: #edad2a;
+  --d-gold-hover: #f6c453;
+  /* Light gold, for accents on the darkest bands. */
+  --d-gold-soft: #f6c453;
+  --d-on-green: #ffffff;
+  --d-on-green-muted: rgba(255, 255, 255, 0.72);
+  --d-radius: 10px;
+  --d-serif: var(--font-archivo), "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --d-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--d-bg);
+  color: var(--d-ink);
+  font-family: var(--d-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.demo main {
+  flex: 1;
+}
+.demo :focus-visible {
+  outline: 2px solid var(--d-green);
+  outline-offset: 3px;
+  border-radius: var(--d-radius);
+}
+.demo .d-band :focus-visible,
+.demo .d-guarantee :focus-visible {
+  outline-color: var(--d-gold-soft);
+}
+.demo ::selection {
+  background: var(--d-green);
+  color: var(--d-on-green);
+}
+
+/* ── containers ─────────────────────────────────────────────────────────── */
+.d-wrap {
+  width: 100%;
+  max-width: calc(860px + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+/* The hero column: headline, stat strip, both step bars, the video. */
+.d-wrap--hero {
+  max-width: calc(800px + 2.5rem);
+}
+/* The home page: 1120px sections with 24px gutters (footer included). The
+   hero column keeps its narrower measure so the video stays above the fold. */
+.demo:has(> .d-home) .d-wrap {
+  max-width: calc(1120px + 48px);
+  padding-inline: 24px;
+}
+.demo:has(> .d-home) .d-wrap--hero {
+  max-width: calc(800px + 48px);
+}
+
+/* ── A. press strip ─────────────────────────────────────────────────────── */
+.d-press {
+  border-bottom: 1px solid var(--d-line);
+  background: var(--d-panel);
+}
+.d-press-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 28px;
+  min-height: 40px;
+  padding-block: 8px;
+}
+.d-press-label {
+  font-size: 11px;
+  color: var(--d-muted);
+}
+.d-press img {
+  height: 16px;
+  width: auto;
+  opacity: 0.6;
+  filter: grayscale(1);
+}
+
+/* ── B. social proof row ────────────────────────────────────────────────── */
+.d-hero {
+  padding-top: 18px;
+  text-align: center;
+}
+.d-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.d-avatars {
+  display: flex;
+}
+.d-avatars > * {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid var(--d-bg);
+  object-fit: cover;
+}
+.d-avatars > * + * {
+  margin-left: -8px;
+}
+/* Placeholder circles until real avatars are set: quiet tints of the palette. */
+.d-avatars > span:nth-child(5n + 1) {
+  background: #c9d3cc;
+}
+.d-avatars > span:nth-child(5n + 2) {
+  background: #dfd3bd;
+}
+.d-avatars > span:nth-child(5n + 3) {
+  background: #a9b8ae;
+}
+.d-avatars > span:nth-child(5n + 4) {
+  background: #e3dccd;
+}
+.d-avatars > span:nth-child(5n + 5) {
+  background: #cdbf9f;
+}
+.d-social-count {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--d-ink);
+}
+.d-social-sub {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--d-muted);
+}
+
+/* ── C. hero headline ───────────────────────────────────────────────────── */
+.d-h1 {
+  margin-top: 16px;
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  color: var(--d-ink);
+  text-wrap: balance;
+}
+.d-h1 em,
+.d-h2 em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--d-green);
+}
+@media (min-width: 640px) {
+  .d-h1 {
+    font-size: 1.75rem;
+  }
+}
+@media (min-width: 900px) {
+  .d-h1 {
+    font-size: 1.9375rem;
+  }
+}
+
+/* ── D. stat tiles: one hairline strip, three cells ─────────────────────── */
+.d-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 22px;
+  border: 1px solid var(--d-line);
+  border-radius: var(--d-radius);
+  background: var(--d-panel);
+}
+.d-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 12px 8px;
+  overflow-wrap: anywhere;
+}
+/* Stacked under 640px, three across from there. */
+.d-stats > div + div {
+  border-top: 1px solid var(--d-line);
+}
+@media (min-width: 640px) {
+  .d-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .d-stats > div {
+    min-height: 76px;
+  }
+  .d-stats > div + div {
+    border-top: 0;
+    border-left: 1px solid var(--d-line);
+  }
+}
+.d-stat-value {
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  color: var(--d-green);
+}
+.d-stat-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.16em;
+  color: var(--d-muted);
+}
+@media (min-width: 640px) {
+  .d-stat-value {
+    font-size: 1.4375rem;
+  }
+}
+
+/* ── E / F. step bars ───────────────────────────────────────────────────── */
+.d-step {
+  margin-top: 22px;
+  text-align: left;
+}
+.d-step,
+.d-step--apply {
+  scroll-margin-top: 12px;
+}
+.d-step--apply {
+  margin-top: 40px;
+}
+.d-stepbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 12px 16px;
+  background: var(--d-green);
+  color: var(--d-on-green);
+}
+@media (min-width: 640px) {
+  .d-stepbar {
+    gap: 18px;
+    padding-inline: 22px;
+  }
+}
+.d-steppill {
+  flex: none;
+  padding: 4px 9px 3px;
+  border-radius: var(--d-radius);
+  background: var(--d-panel);
+  color: var(--d-gold);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+}
+.d-steptitle {
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+@media (min-width: 640px) {
+  .d-steptitle {
+    font-size: 1.1875rem;
+  }
+}
+
+/* The video sits flush under its bar, in a cream mat with a hairline edge. */
+.d-video {
+  padding: 6px;
+  border: 1px solid var(--d-line);
+  border-top: 0;
+  background: var(--d-panel);
+}
+.demo .player-frame {
+  border: 0;
+  border-radius: 0;
+  background: #0b0d0c;
+  box-shadow: none;
+}
+.demo .player-play {
+  background: var(--d-gold);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* ── F. the application card (mirrors the booking-widget layout) ────────── */
+.d-apply {
+  margin-top: 20px;
+  border: 1px solid var(--d-line);
+  border-radius: var(--d-radius);
+  background: #fff;
+}
+.d-apply-progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--d-line);
+  list-style: none;
+  font-size: 12px;
+  color: var(--d-muted);
+}
+.d-apply-progress li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.d-apply-progress li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--d-line);
+}
+.d-apply-progress li[aria-current="step"] {
+  color: var(--d-ink);
+  font-weight: 500;
+}
+.d-apply-progress li[aria-current="step"]::before {
+  background: var(--d-green);
+}
+.d-apply-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.d-apply-info {
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--d-line);
+}
+.d-apply-info h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--d-ink);
+}
+.d-apply-info p {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--d-muted);
+}
+.d-apply-info ul {
+  margin: 6px 0 0;
+  padding-left: 1.15rem;
+  list-style: disc;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--d-muted);
+}
+.d-apply-info li + li {
+  margin-top: 5px;
+}
+.d-apply-info li::marker {
+  color: var(--d-green);
+}
+.d-apply-formcol {
+  min-width: 0;
+  padding: 12px;
+}
+@media (min-width: 768px) {
+  .d-apply-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .d-apply-info {
+    padding: 26px 24px;
+    border-bottom: 0;
+    border-right: 1px solid var(--d-line);
+  }
+  .d-apply-formcol {
+    padding: 16px;
+  }
+}
+/* The embed fills this box. Phones: most of the screen, so a question and
+   its answers fit without scrolling inside the frame. */
+.d-form {
+  height: clamp(520px, calc(100svh - 120px), 700px);
+  border-radius: var(--d-radius);
+  background: var(--d-panel);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .d-form {
+    height: 560px;
+  }
+}
+/* iClosed: the widget sets its own height once its content has loaded, so
+   the box only guarantees a floor. The skeleton holds the same floor. */
+.d-form--iclosed {
+  height: auto;
+  min-height: 640px;
+  background: transparent;
+  overflow: visible;
+}
+.d-form--iclosed .iclosed-widget {
+  width: 100%;
+  min-height: 640px;
+}
+.d-form-skeleton {
+  height: 640px;
+  border-radius: var(--d-radius);
+  background: var(--d-panel);
+}
+.d-form--unset {
+  display: grid;
+  place-items: center;
+  height: 260px;
+  border: 1px dashed var(--d-line);
+  font-size: 13px;
+  color: var(--d-muted);
+}
+.d-consent {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--d-muted);
+}
+.d-consent a,
+.d-footer-legal a {
+  color: var(--d-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── sections 01 / 02 ───────────────────────────────────────────────────── */
+.d-section {
+  padding-block: 64px;
+  border-top: 1px solid var(--d-line);
+}
+.d-hero + .d-section {
+  margin-top: 64px;
+}
+.d-section--band {
+  background: var(--d-panel);
+}
+/* One vertical rhythm for every section and band: 64px, 96px from 1024px. */
+@media (min-width: 1024px) {
+  .d-section {
+    padding-block: 96px;
+  }
+  .d-hero + .d-section {
+    margin-top: 96px;
+  }
+}
+.d-label {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  color: var(--d-green);
+}
+.d-h2 {
+  margin-top: 12px;
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--d-ink);
+}
+.d-h2 em {
+  display: block;
+}
+@media (min-width: 768px) {
+  .d-h2 {
+    font-size: 2.125rem;
+  }
+}
+/* The lede under each h2 is set in the serif, as in the reference. */
+.d-lede {
+  margin-top: 14px;
+  max-width: 35rem;
+  font-family: var(--d-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #c8c8c8;
+}
+
+/* Logo grid: hairline cells, two across on phones, four from 640px. */
+.d-logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 36px 0 0;
+  padding: 0;
+  border: 1px solid var(--d-line);
+  background: var(--d-line);
+  list-style: none;
+}
+.d-logos li {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: 18px;
+  background: var(--d-panel);
+}
+.d-logos img {
+  max-width: 100%;
+  max-height: 44px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+@media (min-width: 640px) {
+  .d-logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.d-note {
+  margin-top: 36px;
+  padding: 16px 20px;
+  border: 1px solid var(--d-line);
+  border-radius: var(--d-radius);
+  background: var(--d-panel);
+  font-size: 12.5px;
+  color: var(--d-muted);
+}
+.d-logos + .d-note {
+  margin-top: 22px;
+}
+
+/* Two-column dash list. The dash is drawn, not typed. */
+.d-dashlist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 40px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.d-dashlist li {
+  position: relative;
+  padding: 14px 0 14px 22px;
+  border-bottom: 1px solid var(--d-line);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #c8c8c8;
+}
+.d-dashlist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(14px + 0.775em);
+  width: 11px;
+  height: 1px;
+  background: var(--d-gold);
+}
+@media (min-width: 700px) {
+  .d-dashlist:not(.d-dashlist--single) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* One item per row at every width, with a hairline above the first. */
+.d-dashlist--single {
+  border-top: 1px solid var(--d-line);
+}
+
+/* ── I. guarantee block ─────────────────────────────────────────────────── */
+.d-guarantee-wrap {
+  padding-block: 56px;
+  border-top: 1px solid var(--d-line);
+}
+.d-guarantee {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--d-radius);
+  background: var(--d-green);
+  color: var(--d-on-green);
+}
+.d-guarantee-figure {
+  padding: 32px 28px 8px;
+}
+.d-guarantee-figure b {
+  display: block;
+  font-family: var(--d-serif);
+  font-weight: 400;
+  font-size: 3.75rem;
+  line-height: 1;
+  color: var(--d-gold-soft);
+}
+.d-guarantee-figure span,
+.d-guarantee .d-label {
+  color: var(--d-gold-soft);
+}
+.d-guarantee-figure span {
+  display: block;
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+.d-guarantee-body {
+  padding: 24px 28px 36px;
+}
+.d-guarantee-body h2 {
+  margin-top: 12px;
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+.d-guarantee-body h2 em {
+  font-style: italic;
+  color: var(--d-gold-soft);
+}
+.d-guarantee-body p {
+  margin-top: 14px;
+  max-width: 34rem;
+  font-size: 13.5px;
+  color: var(--d-on-green-muted);
+}
+.d-guarantee-body p + p {
+  font-size: 12px;
+}
+.d-guarantee-body strong {
+  color: var(--d-on-green);
+}
+@media (min-width: 768px) {
+  .d-guarantee-wrap {
+    padding-block: 84px;
+  }
+  .d-guarantee {
+    grid-template-columns: 208px minmax(0, 1fr);
+    align-items: center;
+  }
+  .d-guarantee-figure {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 30px;
+    border-right: 1px solid rgba(246, 243, 236, 0.12);
+  }
+  .d-guarantee-body {
+    padding: 48px 40px;
+  }
+}
+
+/* ── J. CTA band: dark green under a faint grid ─────────────────────────── */
+.d-band {
+  padding-block: 64px;
+  background-color: var(--d-green-dark);
+  background-image:
+    linear-gradient(rgba(246, 243, 236, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 243, 236, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center top;
+  color: var(--d-on-green);
+}
+@media (min-width: 1024px) {
+  .d-band {
+    padding-block: 96px;
+  }
+}
+.d-band .d-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--d-gold-soft);
+}
+.d-band .d-label::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+.d-band .d-h2 {
+  margin-top: 18px;
+  color: #fff;
+}
+.d-band .d-h2 em {
+  color: var(--d-gold-soft);
+}
+@media (min-width: 768px) {
+  .d-band .d-h2 {
+    font-size: 2.5rem;
+  }
+}
+.d-band-body {
+  margin-top: 16px;
+  max-width: 30rem;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--d-on-green-muted);
+}
+.d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 11px 24px;
+  border-radius: var(--d-radius);
+  background: var(--d-gold);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+.d-btn:hover {
+  background: var(--d-gold-hover);
+}
+.d-band .d-btn {
+  margin-top: 26px;
+}
+.d-band-fine {
+  margin-top: 22px;
+  font-size: 11px;
+  color: rgba(246, 243, 236, 0.5);
+}
+
+/* ── the home page (app/page.tsx) ───────────────────────────────────────── */
+.d-hero-sub {
+  max-width: 34rem;
+  margin: 12px auto 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--d-muted);
+}
+@media (min-width: 640px) {
+  .d-hero-sub {
+    font-size: 15px;
+  }
+}
+
+/* A CTA with the offer line under it, centered under its section. */
+.d-cta {
+  margin-top: 40px;
+  text-align: center;
+}
+.d-step .d-cta {
+  margin-top: 20px;
+}
+/* showOn="desktop": below 1024px the sticky bar stands in for these. */
+@media (max-width: 1023.98px) {
+  .d-cta[data-show-on="desktop"] {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .d-section .d-cta {
+    margin-top: 56px;
+  }
+}
+.d-cta-line {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--d-muted);
+}
+@media (max-width: 479px) {
+  .d-cta .d-btn {
+    width: 100%;
+  }
+}
+
+/* A section that follows a dark band needs no top rule. */
+.d-section--flush {
+  border-top: 0;
+}
+
+/* Card grids. */
+.d-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .d-cards--2,
+  .d-cards--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .d-cards--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .d-cards--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.d-card {
+  padding: 20px 20px 22px;
+  border: 1px solid var(--d-line);
+  border-radius: var(--d-radius);
+  background: var(--d-panel);
+}
+.d-section--band .d-card {
+  background: #fff;
+}
+.d-card h3 {
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--d-ink);
+}
+.d-card p,
+.d-card li {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #c8c8c8;
+}
+.d-card p {
+  margin-top: 8px;
+}
+.d-card-number {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--d-gold);
+}
+
+/* 01: the italic green pull line. */
+.d-pull {
+  max-width: 38rem;
+  margin-top: 32px;
+  padding-left: 18px;
+  border-left: 2px solid var(--d-gold);
+  font-family: var(--d-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: var(--d-green);
+}
+@media (min-width: 768px) {
+  .d-pull {
+    font-size: 1.375rem;
+  }
+}
+
+/* 02: the room. One column in source order (label, heading, paragraph,
+   carousel, list, bold line); from 1024px the carousel is the left ~58% and
+   the copy the right ~42%. Without media (.d-room--solo) the copy spans. */
+.d-room {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.d-room-media {
+  margin-top: 28px;
+}
+@media (min-width: 1024px) {
+  .d-room:not(.d-room--solo) {
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+  }
+  .d-room:not(.d-room--solo) > .d-room-media {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    /* Centered against the copy, as in the draft. */
+    align-self: center;
+    margin-top: 0;
+  }
+  .d-room:not(.d-room--solo) > .d-room-head {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .d-room:not(.d-room--solo) > .d-room-copy {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* The carousel (components/cream/RoomCarousel.tsx): a native scroll-snap
+   track. Slides are 4:5 on phones and 4:3 from 640px. */
+.d-carousel-viewport {
+  position: relative;
+}
+.d-carousel-track {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.d-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.demo .d-carousel-track:focus-visible {
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+/* The next slide peeks: 88% on phones, 1.4 slides across on desktop. */
+.d-carousel-track > li {
+  flex: 0 0 88%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 1024px) {
+  .d-carousel-track > li {
+    flex-basis: calc((100% - 12px) / 1.4);
+  }
+}
+.d-carousel--single .d-carousel-track > li {
+  flex-basis: 100%;
+}
+.d-carousel figure {
+  margin: 0;
+}
+.d-carousel-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--d-line);
+}
+@media (min-width: 640px) {
+  .d-carousel-frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+.d-carousel-frame img,
+.d-carousel-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* A clip: the whole tile is the play / pause button. */
+.d-carousel-toggle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+.demo .d-carousel-toggle:focus-visible {
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+.d-carousel-play {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding-left: 3px;
+  border-radius: 999px;
+  background: var(--d-gold);
+  color: #fff;
+  transition: opacity 0.15s ease;
+}
+.d-carousel-toggle[data-playing="true"] .d-carousel-play {
+  opacity: 0;
+}
+.d-carousel figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--d-muted);
+}
+/* Prev / next: desktop only, over the top-right corner of the track. */
+.d-carousel-nav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: none;
+  gap: 8px;
+}
+@media (min-width: 1024px) {
+  .d-carousel-nav {
+    display: flex;
+  }
+}
+.d-carousel-nav button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--d-line);
+  border-radius: 999px;
+  background: var(--d-panel);
+  color: var(--d-green);
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.d-carousel-nav button:hover:not(:disabled) {
+  background: #fff;
+}
+.d-carousel-nav button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.demo .d-carousel-nav button:focus-visible {
+  border-radius: 999px;
+}
+/* "SWIPE FOR MORE": phones and tablets only. */
+.d-carousel-hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--d-green);
+}
+@media (min-width: 1024px) {
+  .d-carousel-hint {
+    display: none;
+  }
+}
+.d-close {
+  max-width: 36rem;
+  margin-top: 28px;
+  font-family: var(--d-serif);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--d-ink);
+}
+.d-close strong {
+  font-weight: 600;
+}
+
+/* 03: how it works, on the dark band (class names kept from the template). */
+.d-harvest-art {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 36px auto 0;
+  color: var(--d-gold-soft);
+}
+/* The labels are drawn in the SVG's own 600-unit space, so they shrink with
+   it: set larger there on phones to land near 11px on screen. */
+.d-harvest-art text {
+  font-family: var(--d-sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+@media (min-width: 640px) {
+  .d-harvest-art text {
+    font-size: 14px;
+  }
+}
+/* From 1024px the illustration sits beside the heading. */
+@media (min-width: 1024px) {
+  .d-harvest-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    align-items: center;
+    column-gap: 56px;
+  }
+  .d-harvest-head .d-harvest-art {
+    max-width: none;
+    margin: 0;
+  }
+  .d-band .d-cards {
+    margin-top: 56px;
+  }
+}
+.d-band .d-cards {
+  margin-top: 36px;
+}
+.d-band .d-card {
+  border-color: rgba(246, 243, 236, 0.14);
+  background: rgba(246, 243, 236, 0.04);
+}
+.d-band .d-card h3 {
+  color: #fff;
+}
+.d-band .d-card p {
+  color: var(--d-on-green-muted);
+}
+.d-band .d-card-number {
+  color: var(--d-gold-soft);
+}
+
+/* 05: students. */
+.d-student {
+  padding: 0 0 18px;
+  overflow: hidden;
+}
+.d-student-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--d-green-dark) center / cover no-repeat;
+}
+.d-student-poster {
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+}
+.d-student-play {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding-left: 3px;
+  border-radius: 999px;
+  background: var(--d-gold);
+  color: #fff;
+}
+.d-student blockquote {
+  margin: 16px 18px 0;
+  font-family: var(--d-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--d-ink);
+}
+.d-student .d-student-who {
+  margin: 12px 18px 0;
+  font-size: 12px;
+  color: var(--d-muted);
+}
+.d-student-who b {
+  color: var(--d-ink);
+  font-weight: 600;
+}
+.d-student-who svg {
+  display: inline;
+  width: 11px;
+  height: 11px;
+  vertical-align: -1px;
+}
+.d-fine {
+  margin-top: 20px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--d-muted);
+}
+
+/* 06: mentor. Photo + quote block beside the story. */
+.d-mentor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 16px;
+}
+/* The photo column: full width on phones, never wider than 420px. */
+@media (min-width: 640px) {
+  .d-mentor-aside {
+    max-width: 420px;
+  }
+}
+@media (min-width: 768px) {
+  .d-mentor {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+    align-items: start;
+  }
+}
+@media (min-width: 1024px) {
+  .d-mentor {
+    grid-template-columns: 420px minmax(0, 1fr);
+    gap: 64px;
+  }
+}
+/* A 4:5 crop of the photo, whatever the file's own shape. */
+.d-mentor-aside img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--d-radius) var(--d-radius) 0 0;
+}
+.d-quote {
+  margin: 0;
+  padding: 24px 22px;
+  border-radius: var(--d-radius);
+  background: var(--d-green);
+  color: var(--d-on-green);
+}
+.d-mentor-aside img + .d-quote {
+  border-radius: 0 0 var(--d-radius) var(--d-radius);
+}
+.d-quote blockquote {
+  margin: 0;
+  font-family: var(--d-serif);
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.d-quote figcaption {
+  margin-top: 16px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--d-gold-soft);
+}
+.d-mentor-story .d-h2 {
+  margin-top: 0;
+}
+.d-mentor-story p {
+  margin-top: 16px;
+  max-width: 36rem;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #c8c8c8;
+}
+.d-mentor-story strong {
+  font-weight: 600;
+  color: var(--d-ink);
+}
+.d-mentor-story .d-signature {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--d-line);
+  font-size: 12.5px;
+  color: var(--d-muted);
+}
+.d-signature b {
+  display: block;
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--d-ink);
+}
+
+/* The team. */
+.d-team .d-card {
+  padding: 0 0 18px;
+  overflow: hidden;
+}
+.d-team img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+}
+.d-team h3,
+.d-team p {
+  margin-inline: 16px;
+}
+.d-team h3 {
+  margin-top: 14px;
+}
+.d-team .d-team-role {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--d-green);
+}
+
+/* 07: the two fit cards. The second heading is gold. */
+.d-fit ul {
+  margin: 12px 0 0;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.d-fit li + li {
+  margin-top: 6px;
+}
+.d-fit li::marker {
+  color: var(--d-green);
+}
+.d-fit[data-tone="no"] h3,
+.d-fit[data-tone="no"] li::marker {
+  color: var(--d-gold);
+}
+
+/* FAQ: three across from 900px. */
+.d-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 36px;
+  margin: 32px 0 0;
+}
+@media (min-width: 640px) {
+  .d-faq {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .d-faq {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.d-faq > div {
+  padding-top: 16px;
+  border-top: 1px solid var(--d-line);
+}
+.d-faq dt {
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--d-ink);
+}
+.d-faq dd {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #c8c8c8;
+}
+
+/* ── /confirmed ─────────────────────────────────────────────────────────── */
+.d-confirm-head {
+  padding-block: 40px 44px;
+  background: var(--d-green);
+  color: var(--d-on-green);
+}
+.d-confirm-head .d-wordmark {
+  color: var(--d-on-green);
+}
+.d-confirm-head .d-wordmark span,
+.d-confirm-head .d-label {
+  color: var(--d-gold-soft);
+}
+.d-confirm-head :focus-visible {
+  outline-color: var(--d-gold-soft);
+}
+.d-confirm-head .d-label {
+  margin-top: 36px;
+}
+.d-confirm-head .d-h1 {
+  margin-top: 10px;
+  color: #fff;
+  font-size: 1.75rem;
+}
+@media (min-width: 768px) {
+  .d-confirm-head {
+    padding-block: 48px 60px;
+  }
+  .d-confirm-head .d-h1 {
+    font-size: 2.25rem;
+  }
+}
+.d-confirm-head .d-confirm-sub {
+  max-width: 34rem;
+  margin-top: 12px;
+  font-family: var(--d-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--d-on-green-muted);
+}
+.d-confirm {
+  padding-block: 44px 72px;
+}
+.d-confirm > .d-wrap > section + section {
+  margin-top: 48px;
+}
+.d-confirm h2 {
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--d-ink);
+}
+.d-steps {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.d-steps > li {
+  position: relative;
+  padding: 0 0 22px 46px;
+  counter-increment: step;
+}
+.d-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--d-green);
+  color: var(--d-on-green);
+  font-size: 13px;
+  font-weight: 600;
+}
+/* The line that joins one number to the next. */
+.d-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 14.5px;
+  top: 36px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--d-line);
+}
+.d-steps h3 {
+  padding-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--d-ink);
+}
+.d-steps p,
+.d-steps ul {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #c8c8c8;
+}
+.d-steps ul,
+.d-checklist {
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.d-steps ul li::marker,
+.d-checklist li::marker {
+  color: var(--d-green);
+}
+.d-checklist {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #c8c8c8;
+}
+.d-checklist li + li {
+  margin-top: 8px;
+}
+.d-checklist a,
+.d-legal > .d-wrap a {
+  color: var(--d-green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.d-invite {
+  padding: 22px 22px 24px;
+  border: 1px solid var(--d-line);
+  border-left: 3px solid var(--d-green);
+  border-radius: var(--d-radius);
+  background: var(--d-panel);
+}
+.d-invite p {
+  margin-top: 8px;
+  max-width: 36rem;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #c8c8c8;
+}
+/* iClosed's own call-details widget: its documented footprint, never wider than the column. */
+.d-call-details {
+  width: 100%;
+  max-width: 500px;
+  height: 360px;
+  margin-top: 28px;
+}
+
+/* ── /confirmed, the pre-call page (app/confirmed/page.tsx) ───────────────
+   The header band above plus the home page's own sections, cards, lists and
+   closing band. Only what is new to this page is styled here. */
+.d-prep-head {
+  padding-bottom: 48px;
+}
+/* The pre-call video: present only when its Vidalytics ids are set. */
+.d-prep-video {
+  max-width: 800px;
+  margin-top: 28px;
+}
+.d-prep-callout {
+  max-width: 34rem;
+  margin-top: 28px;
+  padding: 14px 18px;
+  border: 1px solid rgba(246, 243, 236, 0.14);
+  border-left: 2px solid var(--d-gold-soft);
+  border-radius: var(--d-radius);
+  background: rgba(246, 243, 236, 0.04);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--d-on-green-muted);
+}
+@media (min-width: 768px) {
+  .d-prep-head {
+    padding-bottom: 64px;
+  }
+}
+/* A section whose label is its only heading. */
+.d-prep h2.d-label {
+  margin: 0;
+}
+.d-prep .d-label + .d-lede {
+  margin-top: 12px;
+}
+/* 01: the three steps. Gold serif numerals over serif headings. */
+.d-prep-steps {
+  margin-top: 24px;
+}
+.d-prep-number {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--d-gold);
+}
+/* 03: the factsheet card sits under its section label. */
+.d-prep .d-factsheet {
+  margin-top: 20px;
+}
+.d-prep .d-factsheet h2 {
+  margin-top: 0;
+}
+/* 05: the team grid under the mentor block, in the same section. */
+.d-prep-team {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--d-line);
+}
+@media (min-width: 1024px) {
+  .d-prep-team {
+    margin-top: 72px;
+    padding-top: 56px;
+  }
+}
+/* A label-only section: the FAQ grid follows the label directly. */
+.d-prep .d-label + .d-faq {
+  margin-top: 24px;
+}
+/* The guarantee block without the figure column. */
+.d-guarantee--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* The sign-off under the closing band's body. */
+.d-prep-signoff {
+  margin-top: 28px;
+  font-family: var(--d-serif);
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: var(--d-gold-soft);
+}
+/* ── K. footer ──────────────────────────────────────────────────────────── */
+.d-footer {
+  padding-block: 36px 44px;
+  background: var(--d-bg);
+}
+.d-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--d-line);
+}
+.d-footer-pub {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--d-muted);
+}
+.d-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 12px;
+  color: var(--d-ink);
+}
+.d-footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.d-footer-legal {
+  padding-top: 22px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--d-muted);
+}
+.d-footer-legal p + p {
+  margin-top: 12px;
+}
+.d-footer-legal strong {
+  font-weight: 600;
+  color: var(--d-ink);
+}
+
+/* ── sticky bar below 1024px (components/cream/StickyBar.tsx) ───────── */
+.d-sticky {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  padding: 8px 24px calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+  border-top: 1px solid var(--d-line);
+  background: color-mix(in srgb, var(--d-bg) 94%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.2s ease-out, visibility 0s linear 0.2s;
+}
+.d-sticky[data-shown="true"] {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.2s ease-out, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .d-sticky,
+  .d-sticky[data-shown="true"] {
+    transition: none;
+  }
+}
+.d-sticky-line {
+  margin-bottom: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--d-muted);
+}
+.d-sticky .d-btn {
+  width: 100%;
+  max-width: 480px;
+}
+@media (min-width: 1024px) {
+  .d-sticky {
+    display: none;
+  }
+}
+
+/* ── /terms, /privacy, /disclosures ─────────────────────────────────────── */
+.d-legal {
+  padding-block: 36px 72px;
+}
+.d-legal .d-h1 {
+  margin-top: 32px;
+  text-align: left;
+}
+.d-legal-updated {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--d-muted);
+}
+.d-legal-callout {
+  margin-top: 26px;
+  padding: 16px 20px;
+  border: 1px solid var(--d-line);
+  border-left: 3px solid var(--d-green);
+  background: var(--d-panel);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--d-ink);
+}
+.d-legal section {
+  margin-top: 34px;
+}
+/* A paragraph outside any section (the opening line on /terms). */
+.d-legal-updated + p:not([class]) {
+  margin-top: 26px;
+  max-width: 44rem;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c8c8c8;
+}
+.d-legal section h2 {
+  font-family: var(--d-serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--d-ink);
+}
+.d-legal section p {
+  margin-top: 10px;
+  max-width: 44rem;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c8c8c8;
+}
+.d-legal section .d-legal-required {
+  padding: 14px 18px;
+  border-left: 2px solid var(--d-line);
+  background: var(--d-panel);
+  font-size: 11.5px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+.d-legal-back {
+  margin-top: 40px;
+  font-size: 13px;
+}
+
+/* ══ Channel Launch skin ════════════════════════════════════════════════════
+   Black and gold, heavy Archivo headings, rounded gold-edged cards and a
+   gold gradient button, after channellaunch.co. These rules sit last so they
+   win over the template rules above without editing each one. */
+
+.demo {
+  font-size: 15.5px;
+}
+.demo ::selection {
+  background: var(--d-gold);
+  color: #000;
+}
+
+/* Headings: heavy, tight, no italics. The second half of a heading (its
+   <em>) is gold instead of italic. */
+.d-h1,
+.d-h2,
+.d-steptitle,
+.d-stat-value,
+.demo h3 {
+  font-family: var(--d-serif);
+  letter-spacing: -0.025em;
+}
+.d-h1,
+.d-h2 {
+  font-weight: 800;
+  line-height: 1.05;
+  color: #fff;
+}
+.d-h1 em,
+.d-h2 em,
+.d-guarantee-body h2 em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--d-gold-soft);
+}
+.d-h1 {
+  font-size: 2.125rem;
+}
+@media (min-width: 640px) {
+  .d-h1 {
+    font-size: 2.75rem;
+  }
+}
+@media (min-width: 900px) {
+  .d-h1 {
+    font-size: 3.5rem;
+  }
+}
+.d-h2 {
+  font-size: 1.875rem;
+}
+@media (min-width: 768px) {
+  .d-h2,
+  .d-band .d-h2 {
+    font-size: 2.625rem;
+  }
+}
+.demo h3 {
+  font-weight: 700;
+  color: #fff;
+}
+.d-label {
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--d-gold);
+}
+.d-stat-value {
+  font-weight: 800;
+  color: var(--d-gold-soft);
+}
+.d-pull {
+  font-family: var(--d-serif);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--d-gold-soft);
+}
+
+/* The header logo on /. */
+.d-topbar {
+  display: flex;
+  justify-content: center;
+  padding: 26px 20px 6px;
+}
+
+/* Gold button with a soft glow, dark text. */
+.d-btn {
+  min-height: 52px;
+  padding: 14px 30px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f6c453 0%, #e5a52a 100%);
+  color: #0a0a0a;
+  font-family: var(--d-serif);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px -8px rgba(242, 179, 61, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.d-btn:hover {
+  background: linear-gradient(180deg, #f8cd66 0%, #eaaf37 100%);
+  filter: brightness(1.03);
+  box-shadow: 0 14px 36px -8px rgba(242, 179, 61, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.d-btn:active {
+  transform: translateY(1px);
+}
+
+/* Panels and cards: near-black with a hairline, gold edge on the key ones. */
+.d-apply,
+.d-section--band .d-card,
+.d-card {
+  background: var(--d-panel);
+  border-color: var(--d-line);
+  border-radius: var(--d-radius);
+}
+.d-apply {
+  border: 1.5px solid var(--d-gold);
+  box-shadow: 0 0 0 1px rgba(242, 179, 61, 0.08), 0 30px 80px -40px rgba(242, 179, 61, 0.35);
+  overflow: hidden;
+}
+.d-section--band {
+  background: #080808;
+}
+.d-stats {
+  border-radius: var(--d-radius);
+  overflow: hidden;
+}
+.d-carousel-nav button:hover:not(:disabled) {
+  background: #1a1a1a;
+}
+
+/* Step bars: dark with a gold pill. */
+.d-stepbar {
+  border: 1px solid var(--d-line);
+  border-bottom: 0;
+  border-radius: var(--d-radius) var(--d-radius) 0 0;
+  background: #0c0c0c;
+  color: #fff;
+}
+.d-steppill {
+  border-radius: 6px;
+  background: var(--d-gold);
+  color: #000;
+  font-weight: 800;
+}
+.d-video {
+  border-radius: 0 0 var(--d-radius) var(--d-radius);
+}
+
+/* The video: gold frame and a gold play button, like the live page. */
+.demo .player-frame {
+  border-radius: 8px;
+  background: #050505;
+}
+.d-step:not(.d-step--apply) .d-video {
+  border: 1.5px solid var(--d-gold);
+  border-top: 0;
+}
+.d-step:not(.d-step--apply) .d-stepbar {
+  border: 1.5px solid var(--d-gold);
+  border-bottom: 0;
+}
+.demo .player-play {
+  background: var(--d-gold);
+  color: #000;
+}
+
+/* Dark bands (the method and the closer) with a faint gold glow. */
+.d-band {
+  background-color: #050505;
+  background-image: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(242, 179, 61, 0.12), transparent 70%);
+  border-top: 1px solid var(--d-line);
+  border-bottom: 1px solid var(--d-line);
+}
+
+/* Blocks that sat on the template green: dark, gold-edged. */
+.d-guarantee,
+.d-quote,
+.d-confirm-head {
+  background: #0c0c0c;
+  color: #fff;
+}
+.d-guarantee,
+.d-quote {
+  border: 1.5px solid var(--d-gold);
+  border-radius: var(--d-radius);
+}
+.d-confirm-head {
+  background-image: radial-gradient(ellipse 70% 70% at 50% 0%, rgba(242, 179, 61, 0.14), transparent 70%);
+  border-bottom: 1px solid var(--d-line);
+}
+.d-steps > li::before {
+  background: var(--d-gold);
+  color: #000;
+}
+
+/* Footer: the long-form disclaimer and the company line, centered. */
+.d-footer {
+  background: #000;
+  border-top: 1px solid var(--d-line);
+}
+.d-footer-legal p {
+  color: #8a8a8a;
+}
+.d-footer-company,
+.d-footer-support {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #8a8a8a;
+}
+.d-footer-support a,
+.d-footer-legal a {
+  color: var(--d-gold-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* The live page's "Takes about 45 seconds · Free application" under Step 2. */
+.d-step-note {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--d-muted);
+}
+
+/* Body text that the template set in its serif: Inter here. */
+.d-lede,
+.d-confirm-head .d-confirm-sub,
+.d-student blockquote,
+.d-quote blockquote {
+  font-family: var(--d-sans);
+}
+.d-lede {
+  font-size: 1.0625rem;
+}
+
+/* The template grid texture is replaced by one glow, drawn once. */
+.d-band,
+.d-band--method {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center top;
+}
+
+/* The lockup keeps its two colours on the dark header bands. */
+.d-confirm-head .d-wordmark .d-wordmark-text {
+  color: #fff;
+}
+.d-confirm-head .d-wordmark .d-wordmark-text span {
+  color: var(--d-gold-soft);
+}
+
+/* Step 2's bar stands on its own above the note and the card. */
+.d-step--apply .d-stepbar {
+  border: 1px solid var(--d-line);
+  border-radius: var(--d-radius);
+}
+
+/* The headline's gold second line always starts on its own line, as on the live page. */
+.d-h1 em {
+  display: block;
+}
+
+/* The lockup is never underlined, even inside the legal pages' link styles. */
+.demo .d-wordmark,
+.d-legal > .d-wrap a.d-wordmark {
+  text-decoration: none;
+}
