@@ -7,15 +7,17 @@ import CreamWordmark from "./CreamWordmark";
  * three legal links, the earnings disclaimer, the copyright and company line,
  * the platform line and the support address. Copy: data/home.ts `footer`.
  */
-export default function SiteFooter() {
+export default function SiteFooter({ compact = false }: { compact?: boolean }) {
   const { footer } = HOME;
   return (
-    <footer className="d-footer">
+    <footer className={`d-footer${compact ? " d-footer--compact" : ""}`}>
       <div className="d-wrap">
         <div className="d-footer-top">
-          <div>
-            <CreamWordmark />
-          </div>
+          {compact ? null : (
+            <div>
+              <CreamWordmark />
+            </div>
+          )}
           <nav aria-label="Legal" className="d-footer-links">
             {footer.links.map((l) => (
               <Link key={l.href} href={l.href}>

@@ -8,6 +8,7 @@ import ApplyCta from "@/components/cream/ApplyCta";
 import CreamTheme from "@/components/cream/CreamTheme";
 import CreamWordmark from "@/components/cream/CreamWordmark";
 import { Arrow } from "@/components/cream/HomeBlocks";
+import SiteFooter from "@/components/cream/SiteFooter";
 import { APPLY_ID, STEP1_ID } from "@/components/cream/ids";
 import { APPLICATION_PROVIDER, BRAND, type HomeCtaSource } from "@/config/tracking";
 import { HOME } from "@/data/home";
@@ -192,6 +193,7 @@ export default async function HomePage() {
           </div>
         </div>
       </main>
+      <SiteFooter compact />
     </CreamTheme>
   );
 }

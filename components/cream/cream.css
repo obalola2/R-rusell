@@ -1949,6 +1949,39 @@ body:has(.demo) {
   text-underline-offset: 2px;
 }
 
+.d-footer--compact {
+  padding: 48px 24px 42px;
+  text-align: center;
+}
+.d-footer--compact .d-footer-top {
+  justify-content: center;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.d-footer--compact .d-footer-links {
+  justify-content: center;
+  gap: 6px 20px;
+  color: var(--d-gold-soft);
+}
+.d-footer--compact .d-footer-legal {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-top: 28px;
+}
+.d-footer--compact [data-disclaimer] {
+  max-width: 720px;
+  margin-inline: auto;
+  line-height: 1.7;
+}
+@media (max-width: 767px) {
+  .d-footer--compact {
+    padding-inline: 18px;
+  }
+  .d-footer--compact .d-footer-links {
+    column-gap: 14px;
+  }
+}
+
 /* The live page's "Takes about 45 seconds · Free application" under Step 2. */
 .d-step-note {
   margin-top: 12px;
